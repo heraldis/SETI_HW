@@ -8,7 +8,7 @@ import (
 const UNREACH = 3
 
 func parseICMPPortUnreachable(buf []byte, expectedDstIP net.IP) (uint16, uint16, bool) {
-	if len(buf) < 8+20+4 {
+	if len(buf) < 32 {
 		return 0, 0, false
 	}
 	if buf[0] != UNREACH || buf[1] != UNREACH {
